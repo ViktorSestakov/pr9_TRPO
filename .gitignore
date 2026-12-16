@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+*.mdf
+*.ldf
+.env
+secrets.json
+http-client.private.env.json

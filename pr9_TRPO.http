@@ -1,0 +1,115 @@
+@baseUrl = https://localhost:7136/api/v1
+@userName = student
+@userPassword = 123456
+
+### 1. Регистрация учебного пользователя. Если он уже есть, вернётся 409.
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "login": "{{userName}}",
+  "password": "{{userPassword}}"
+}
+
+### 2. Вход — 200. Ответы именованных запросов используются дальше автоматически.
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "login": "{{userName}}",
+  "password": "{{userPassword}}"
+}
+
+### 3. Без JWT — 401.
+GET {{baseUrl}}/tasks
+
+### 4. Мои задачи — 200. JWT действует 60 секунд.
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{login.response.body.$.access_token}}
+
+### 5. Обновить пару — 200. Этот метод работает и после истечения JWT.
+# @name rotate
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{login.response.body.$.refresh_token}}"
+}
+
+### 6. Предыдущий Refresh Token уже использован — 401.
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{login.response.body.$.refresh_token}}"
+}
+
+### 7. Новая пара работает — 200.
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{rotate.response.body.$.access_token}}
+
+### 8. Завершить сессию до истечения нового JWT — 204 без тела.
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{rotate.response.body.$.access_token}}
+Content-Type: application/json
+
+{
+  "refresh_token": "{{rotate.response.body.$.refresh_token}}"
+}
+
+### 9. Отозванный JWT — 401.
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{rotate.response.body.$.access_token}}
+
+### 10. Удалённый Refresh Token — 401.
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{rotate.response.body.$.refresh_token}}"
+}
+
+### 11. Повторный вход для проверки задач.
+# @name tasksLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "login": "{{userName}}",
+  "password": "{{userPassword}}"
+}
+
+### 12. Создание задачи — 201.
+# @name createTask
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{tasksLogin.response.body.$.access_token}}
+Content-Type: application/json
+
+{
+  "title": "Практическая работа № 9",
+  "description": "Проверить обновление и отзыв токенов"
+}
+
+### 13. Получение задачи — 200.
+GET {{baseUrl}}/tasks/{{createTask.response.body.$.id}}
+Authorization: Bearer {{tasksLogin.response.body.$.access_token}}
+
+### 14. Изменение задачи — 200.
+PUT {{baseUrl}}/tasks/{{createTask.response.body.$.id}}
+Authorization: Bearer {{tasksLogin.response.body.$.access_token}}
+Content-Type: application/json
+
+{
+  "title": "Практическая работа № 9",
+  "description": "Проверка завершена",
+  "isCompleted": true
+}
+
+### 15. Все задачи — 403 для User и 200 для Admin.
+GET {{baseUrl}}/tasks/all
+Authorization: Bearer {{tasksLogin.response.body.$.access_token}}
+
+### 16. Удаление задачи — 204.
+DELETE {{baseUrl}}/tasks/{{createTask.response.body.$.id}}
+Authorization: Bearer {{tasksLogin.response.body.$.access_token}}
