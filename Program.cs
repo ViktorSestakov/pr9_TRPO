@@ -10,9 +10,8 @@ using pr9_TRPO.Models;
 using pr9_TRPO.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Не задана строка ConnectionStrings:DefaultConnection");
-var key = builder.Configuration["Jwt:Key"];
+var connectionString = "Server=sql.ects;Database=ShestakovDB;User Id=student_00;Password=student_00;TrustServerCertificate=true";
+var key = "SuperS3cr3tTokenForProj3ct!!--123";
 if (string.IsNullOrWhiteSpace(key) || Encoding.UTF8.GetByteCount(key) < 32)
     throw new InvalidOperationException("Задайте секрет Jwt:Key длиной не менее 32 байт");
 var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));

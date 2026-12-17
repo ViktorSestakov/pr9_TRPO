@@ -1,10 +1,9 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pr9_TRPO", "pr9_TRPO.csproj", "{E4A28622-5290-4CDA-938F-ABDCB4CA4CF7}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Checks", "Checks\Checks.csproj", "{8E15CECD-FE5E-40C3-85D6-F24C88944C13}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -16,10 +15,6 @@ Global
 		{E4A28622-5290-4CDA-938F-ABDCB4CA4CF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E4A28622-5290-4CDA-938F-ABDCB4CA4CF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E4A28622-5290-4CDA-938F-ABDCB4CA4CF7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8E15CECD-FE5E-40C3-85D6-F24C88944C13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8E15CECD-FE5E-40C3-85D6-F24C88944C13}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8E15CECD-FE5E-40C3-85D6-F24C88944C13}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8E15CECD-FE5E-40C3-85D6-F24C88944C13}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
